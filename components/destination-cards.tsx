@@ -35,7 +35,7 @@ const destinations: Destination[] = [
     eraKey: "paris1889Era",
     styleKey: "paris1889Style",
     year: "1889 CE",
-    image: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=2020&auto=format&fit=crop",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Paris-UF8mAEyHbznwYCLRqXyyWJUKe42gHH.jpeg",
     colorTone: "sepia",
     dangerLevel: "Low",
     survivalTips: {
@@ -72,7 +72,7 @@ const destinations: Destination[] = [
     eraKey: "cretaceousEra",
     styleKey: "cretaceousStyle",
     year: "66M BCE",
-    image: "https://images.unsplash.com/photo-1500479694472-551d1fb6258d?q=80&w=2069&auto=format&fit=crop",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Ere%20cretace%CC%81-GYKbpW12F4ihRh8fWXO9HVUN6x0qqg.jpeg",
     colorTone: "green",
     dangerLevel: "High",
     survivalTips: {
@@ -109,7 +109,7 @@ const destinations: Destination[] = [
     eraKey: "florence1504Era",
     styleKey: "florence1504Style",
     year: "1504 CE",
-    image: "https://images.unsplash.com/photo-1543429257-3eb0b65d9c58?q=80&w=2070&auto=format&fit=crop",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Florence-kgsZ5wnyimAUat3ITKkWWhyBOYMp2A.jpeg",
     colorTone: "warm",
     dangerLevel: "Medium",
     survivalTips: {

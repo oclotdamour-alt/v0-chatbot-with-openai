@@ -144,7 +144,7 @@ export function BookingModule() {
 
       {/* Full-screen Booking Overlay */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto border-primary/20 bg-background/98 backdrop-blur-xl">
+        <DialogContent className="h-[90vh] w-[95vw] max-w-6xl overflow-y-auto border-primary/20 bg-background/98 p-8 backdrop-blur-xl sm:rounded-2xl">
           <DialogHeader>
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 w-fit">
               <Rocket className="h-4 w-4 text-primary" />
@@ -234,10 +234,10 @@ export function BookingModule() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="mt-6 grid gap-8 lg:grid-cols-5"
+                className="mt-8 grid gap-10 lg:grid-cols-5"
               >
                 {/* Form Section */}
-                <div className="space-y-6 lg:col-span-3">
+                <div className="space-y-8 lg:col-span-3">
                   {/* Destination Selector */}
                   <div className="space-y-2">
                     <Label className="font-mono text-xs uppercase tracking-wider">
@@ -247,7 +247,7 @@ export function BookingModule() {
                       value={booking.destination}
                       onValueChange={(value) => setBooking({ ...booking, destination: value })}
                     >
-                      <SelectTrigger className="border-white/10 bg-secondary/50">
+                      <SelectTrigger className="h-12 border-white/10 bg-secondary/50 text-base">
                         <SelectValue placeholder={t.selectDestination} />
                       </SelectTrigger>
                       <SelectContent>
@@ -264,34 +264,34 @@ export function BookingModule() {
                       <Calendar className="h-4 w-4 text-primary" />
                       {t.temporalCoordinates}
                     </Label>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-3 gap-4">
                       <div>
-                        <Label className="text-xs text-muted-foreground">{t.year}</Label>
+                        <Label className="text-sm text-muted-foreground">{t.year}</Label>
                         <Input
                           value={booking.year}
                           onChange={(e) => setBooking({ ...booking, year: e.target.value })}
                           placeholder="1889"
-                          className="border-white/10 bg-secondary/50 font-mono"
+                          className="h-12 border-white/10 bg-secondary/50 font-mono text-base"
                         />
                       </div>
                       <div>
-                        <Label className="text-xs text-muted-foreground">{t.month}</Label>
+                        <Label className="text-sm text-muted-foreground">{t.month}</Label>
                         <Input
                           value={booking.month}
                           onChange={(e) => setBooking({ ...booking, month: e.target.value })}
                           placeholder="06"
                           maxLength={2}
-                          className="border-white/10 bg-secondary/50 font-mono"
+                          className="h-12 border-white/10 bg-secondary/50 font-mono text-base"
                         />
                       </div>
                       <div>
-                        <Label className="text-xs text-muted-foreground">{t.day}</Label>
+                        <Label className="text-sm text-muted-foreground">{t.day}</Label>
                         <Input
                           value={booking.day}
                           onChange={(e) => setBooking({ ...booking, day: e.target.value })}
                           placeholder="15"
                           maxLength={2}
-                          className="border-white/10 bg-secondary/50 font-mono"
+                          className="h-12 border-white/10 bg-secondary/50 font-mono text-base"
                         />
                       </div>
                     </div>
@@ -303,23 +303,23 @@ export function BookingModule() {
                       <User className="h-4 w-4 text-primary" />
                       {t.travelerDetails}
                     </Label>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-6 sm:grid-cols-2">
                       <div>
-                        <Label className="text-xs text-muted-foreground">{t.travelerName}</Label>
+                        <Label className="text-sm text-muted-foreground">{t.travelerName}</Label>
                         <Input
                           value={booking.name}
                           onChange={(e) => setBooking({ ...booking, name: e.target.value })}
                           placeholder="John Doe"
-                          className="border-white/10 bg-secondary/50"
+                          className="h-12 border-white/10 bg-secondary/50 text-base"
                         />
                       </div>
                       <div>
-                        <Label className="text-xs text-muted-foreground">{t.numberOfTravelers}</Label>
+                        <Label className="text-sm text-muted-foreground">{t.numberOfTravelers}</Label>
                         <Select
                           value={booking.travelers.toString()}
                           onValueChange={(value) => setBooking({ ...booking, travelers: parseInt(value) })}
                         >
-                          <SelectTrigger className="border-white/10 bg-secondary/50">
+                          <SelectTrigger className="h-12 border-white/10 bg-secondary/50 text-base">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -333,19 +333,19 @@ export function BookingModule() {
                   </div>
 
                   {/* Insurance */}
-                  <div className="flex items-center gap-3 rounded-lg border border-accent/30 bg-accent/10 p-4">
+                  <div className="flex items-center gap-4 rounded-xl border border-accent/30 bg-accent/10 p-5">
                     <Checkbox
                       id="insurance"
                       checked={booking.insurance}
                       onCheckedChange={(checked) => setBooking({ ...booking, insurance: !!checked })}
-                      className="border-accent data-[state=checked]:bg-accent"
+                      className="h-5 w-5 border-accent data-[state=checked]:bg-accent"
                     />
                     <div className="flex-1">
-                      <Label htmlFor="insurance" className="flex items-center gap-2 font-medium cursor-pointer">
-                        <Shield className="h-4 w-4 text-accent" />
+                      <Label htmlFor="insurance" className="flex items-center gap-2 text-base font-medium cursor-pointer">
+                        <Shield className="h-5 w-5 text-accent" />
                         {t.temporalInsurance}
                       </Label>
-                      <p className="text-xs text-muted-foreground">{t.paradoxAssurance} (+2,500 Credits)</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{t.paradoxAssurance} (+2,500 Credits)</p>
                     </div>
                   </div>
 
@@ -355,24 +355,24 @@ export function BookingModule() {
                       <Plane className="h-4 w-4 text-primary" />
                       {t.seatClass}
                     </Label>
-                    <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="grid gap-4 sm:grid-cols-3">
                       {(["observer", "merchant", "timelord"] as SeatClass[]).map((cls) => (
                         <button
                           key={cls}
                           onClick={() => setBooking({ ...booking, seatClass: cls })}
-                          className={`rounded-lg border p-4 text-left transition-all ${
+                          className={`rounded-xl border p-5 text-left transition-all ${
                             booking.seatClass === cls
-                              ? "border-primary bg-primary/10"
+                              ? "border-primary bg-primary/10 ring-2 ring-primary/30"
                               : "border-white/10 bg-secondary/30 hover:border-white/20"
                           }`}
                         >
-                          <p className="font-semibold text-foreground">
+                          <p className="text-base font-semibold text-foreground">
                             {cls === "observer" ? t.invisibleObserver : cls === "merchant" ? t.localMerchant : t.timeLord}
                           </p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="mt-1 text-sm text-muted-foreground">
                             {cls === "observer" ? t.ecoClass : cls === "merchant" ? t.businessClass : t.firstClass}
                           </p>
-                          <p className="mt-2 font-mono text-sm text-primary">
+                          <p className="mt-3 font-mono text-lg font-bold text-primary">
                             x{classPriceMultiplier[cls]}
                           </p>
                         </button>
@@ -384,104 +384,104 @@ export function BookingModule() {
                   <Button
                     onClick={handleLaunch}
                     disabled={!booking.destination || !booking.name}
-                    className="w-full bg-gradient-to-r from-primary to-primary/80 py-6 font-mono text-lg text-primary-foreground pulse-glow"
+                    className="mt-4 h-14 w-full bg-gradient-to-r from-primary to-primary/80 font-mono text-lg text-primary-foreground pulse-glow"
                   >
-                    <Rocket className="mr-2 h-5 w-5" />
+                    <Rocket className="mr-2 h-6 w-6" />
                     {t.launchSequence}
                   </Button>
                 </div>
 
                 {/* Live Receipt / Boarding Pass */}
                 <div className="lg:col-span-2">
-                  <Card className="sticky top-4 border-white/10 bg-card/50 backdrop-blur-sm overflow-hidden">
+                  <Card className="sticky top-4 overflow-hidden rounded-2xl border-white/10 bg-card/50 backdrop-blur-sm">
                     {/* Header */}
-                    <div className="border-b border-dashed border-white/20 bg-gradient-to-r from-primary/20 to-accent/20 p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <div className="border-b border-dashed border-white/20 bg-gradient-to-r from-primary/20 to-accent/20 p-6">
+                      <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                         {t.boardingPass}
                       </p>
-                      <p className="text-2xl font-bold gradient-text">
+                      <p className="mt-1 text-3xl font-bold gradient-text">
                         {booking.destination ? getDestinationLabel(booking.destination) : "---"}
                       </p>
                     </div>
 
-                    <CardContent className="p-4 space-y-4">
+                    <CardContent className="space-y-5 p-6">
                       {/* Passenger Info */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-5">
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                             {t.passengerName}
                           </p>
-                          <p className="font-semibold text-foreground truncate">
+                          <p className="mt-1 text-lg font-semibold text-foreground truncate">
                             {booking.name || "---"}
                           </p>
                         </div>
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                             {t.numberOfTravelers}
                           </p>
-                          <p className="font-semibold text-foreground">{booking.travelers}</p>
+                          <p className="mt-1 text-lg font-semibold text-foreground">{booking.travelers}</p>
                         </div>
                       </div>
 
                       {/* Destination & Date */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-5">
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                             {t.destination}
                           </p>
-                          <p className="font-semibold text-foreground">
+                          <p className="mt-1 text-lg font-semibold text-foreground">
                             {booking.destination ? getDestinationLabel(booking.destination) : "---"}
                           </p>
                         </div>
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                             {t.departureDate}
                           </p>
-                          <p className="font-mono font-semibold text-foreground">
+                          <p className="mt-1 font-mono text-lg font-semibold text-foreground">
                             {formatDate()}
                           </p>
                         </div>
                       </div>
 
                       {/* Class & Insurance */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-5">
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                             {t.travelClass}
                           </p>
-                          <p className="font-semibold text-foreground">
+                          <p className="mt-1 text-lg font-semibold text-foreground">
                             {getClassLabel(booking.seatClass).split(" (")[0]}
                           </p>
                         </div>
                         <div>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                             {t.insuranceStatus}
                           </p>
-                          <p className={`font-semibold ${booking.insurance ? "text-green-400" : "text-muted-foreground"}`}>
+                          <p className={`mt-1 text-lg font-semibold ${booking.insurance ? "text-green-400" : "text-muted-foreground"}`}>
                             {booking.insurance ? t.insured : t.notInsured}
                           </p>
                         </div>
                       </div>
 
                       {/* Divider */}
-                      <div className="border-t border-dashed border-white/20 pt-4">
+                      <div className="border-t border-dashed border-white/20 pt-5">
                         <div className="flex items-center justify-between">
-                          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                          <p className="font-mono text-sm uppercase tracking-wider text-muted-foreground">
                             {t.totalPrice}
                           </p>
-                          <p className="text-2xl font-bold text-accent">
+                          <p className="text-3xl font-bold text-accent">
                             {calculatePrice().toLocaleString()}
-                            <span className="ml-1 text-sm font-normal text-muted-foreground">Credits</span>
+                            <span className="ml-2 text-base font-normal text-muted-foreground">Credits</span>
                           </p>
                         </div>
                       </div>
 
                       {/* Barcode Effect */}
-                      <div className="flex items-center justify-center gap-[2px] opacity-30">
-                        {Array.from({ length: 40 }).map((_, i) => (
+                      <div className="flex items-center justify-center gap-[2px] pt-2 opacity-30">
+                        {Array.from({ length: 50 }).map((_, i) => (
                           <div
                             key={i}
-                            className="h-8 bg-foreground"
+                            className="h-10 bg-foreground"
                             style={{ width: Math.random() > 0.5 ? "2px" : "1px" }}
                           />
                         ))}
