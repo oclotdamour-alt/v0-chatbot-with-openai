@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Shuffle, User, MapPin, Briefcase, Copy, Check } from "lucide-react"
 import { motion } from "framer-motion"
+import { useLanguage } from "@/lib/language-context"
 
 interface Identity {
   name: string
@@ -25,33 +26,54 @@ const lastNames = [
   "Beaumont", "Worthington", "Aldridge", "Cromwell", "Fitzgerald", "Lancaster",
 ]
 
-const origins = [
-  "London, England", "Vienna, Austria", "Paris, France", "Boston, Massachusetts",
-  "Edinburgh, Scotland", "Florence, Italy", "Munich, Bavaria", "Amsterdam, Netherlands",
-  "Madrid, Spain", "Dublin, Ireland", "Copenhagen, Denmark", "Prague, Bohemia",
-]
+const origins: Record<string, string[]> = {
+  fr: [
+    "Londres, Angleterre", "Vienne, Autriche", "Paris, France", "Boston, Massachusetts",
+    "Édimbourg, Écosse", "Florence, Italie", "Munich, Bavière", "Amsterdam, Pays-Bas",
+    "Madrid, Espagne", "Dublin, Irlande", "Copenhague, Danemark", "Prague, Bohême",
+  ],
+  en: [
+    "London, England", "Vienna, Austria", "Paris, France", "Boston, Massachusetts",
+    "Edinburgh, Scotland", "Florence, Italy", "Munich, Bavaria", "Amsterdam, Netherlands",
+    "Madrid, Spain", "Dublin, Ireland", "Copenhagen, Denmark", "Prague, Bohemia",
+  ],
+}
 
-const occupations = [
-  "Eccentric Inventor", "Wealthy Merchant", "Traveling Scholar", "Art Collector",
-  "Foreign Diplomat", "Retired Admiral", "Renowned Physician", "Mysterious Antiquarian",
-  "Opera Patron", "Railway Baron", "Botanical Explorer", "Court Architect",
-]
+const occupations: Record<string, string[]> = {
+  fr: [
+    "Inventeur Excentrique", "Riche Marchand", "Érudit Itinérant", "Collectionneur d'Art",
+    "Diplomate Étranger", "Amiral à la Retraite", "Médecin Renommé", "Antiquaire Mystérieux",
+    "Mécène d'Opéra", "Baron des Chemins de Fer", "Explorateur Botaniste", "Architecte de Cour",
+  ],
+  en: [
+    "Eccentric Inventor", "Wealthy Merchant", "Traveling Scholar", "Art Collector",
+    "Foreign Diplomat", "Retired Admiral", "Renowned Physician", "Mysterious Antiquarian",
+    "Opera Patron", "Railway Baron", "Botanical Explorer", "Court Architect",
+  ],
+}
 
-const eras = [
-  "Victorian Era", "Renaissance Period", "Gilded Age", "Belle Époque",
-  "Industrial Revolution", "Enlightenment Era", "Roaring Twenties", "Colonial Period",
-]
+const eras: Record<string, string[]> = {
+  fr: [
+    "Ère Victorienne", "Période Renaissance", "Âge Doré", "Belle Époque",
+    "Révolution Industrielle", "Siècle des Lumières", "Années Folles", "Période Coloniale",
+  ],
+  en: [
+    "Victorian Era", "Renaissance Period", "Gilded Age", "Belle Époque",
+    "Industrial Revolution", "Enlightenment Era", "Roaring Twenties", "Colonial Period",
+  ],
+}
 
-function generateRandomIdentity(): Identity {
+function generateRandomIdentity(lang: "fr" | "en"): Identity {
   return {
     name: `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`,
-    origin: origins[Math.floor(Math.random() * origins.length)],
-    occupation: occupations[Math.floor(Math.random() * occupations.length)],
-    era: eras[Math.floor(Math.random() * eras.length)],
+    origin: origins[lang][Math.floor(Math.random() * origins[lang].length)],
+    occupation: occupations[lang][Math.floor(Math.random() * occupations[lang].length)],
+    era: eras[lang][Math.floor(Math.random() * eras[lang].length)],
   }
 }
 
 export function IdentityGenerator() {
+  const { t, language } = useLanguage()
   const [identity, setIdentity] = useState<Identity | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -59,14 +81,14 @@ export function IdentityGenerator() {
   const handleGenerate = () => {
     setIsGenerating(true)
     setTimeout(() => {
-      setIdentity(generateRandomIdentity())
+      setIdentity(generateRandomIdentity(language))
       setIsGenerating(false)
     }, 800)
   }
 
   const handleCopy = () => {
     if (!identity) return
-    const text = `Name: ${identity.name}\nOrigin: ${identity.origin}\nOccupation: ${identity.occupation}\nSuggested Era: ${identity.era}`
+    const text = `${t.fullName}: ${identity.name}\n${t.placeOfOrigin}: ${identity.origin}\n${t.coverOccupation}: ${identity.occupation}\n${t.suggestedEra}: ${identity.era}`
     navigator.clipboard.writeText(text)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -85,14 +107,15 @@ export function IdentityGenerator() {
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
             <User className="h-4 w-4 text-accent" />
             <span className="font-mono text-xs tracking-wider text-muted-foreground">
-              IDENTITY GENERATOR
+              {t.identityGenerator}
             </span>
           </div>
           <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl lg:text-5xl text-balance">
-            Traveler Identity <span className="gradient-text">Generator</span>
+            {t.travelerIdentity.split(" ").slice(0, -1).join(" ")}{" "}
+            <span className="gradient-text">{t.travelerIdentity.split(" ").slice(-1)[0]}</span>
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-muted-foreground text-pretty">
-            Every temporal journey requires a cover identity. Generate your historical alias to blend seamlessly into your chosen era.
+            {t.identityDescription}
           </p>
 
           <Button
@@ -102,7 +125,7 @@ export function IdentityGenerator() {
             className="bg-gradient-to-r from-primary to-primary/80 font-mono text-primary-foreground transition-all hover:scale-105"
           >
             <Shuffle className={`mr-2 h-5 w-5 ${isGenerating ? "animate-spin" : ""}`} />
-            {isGenerating ? "Generating..." : "Generate Identity"}
+            {isGenerating ? t.generating : t.generateIdentity}
           </Button>
         </motion.div>
 
@@ -126,7 +149,7 @@ export function IdentityGenerator() {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Temporal Identity Card
+                        {t.temporalIdCard}
                       </p>
                       <p className="font-mono text-xs text-primary">ID-{Math.random().toString(36).slice(2, 10).toUpperCase()}</p>
                     </div>
@@ -142,7 +165,7 @@ export function IdentityGenerator() {
                     ) : (
                       <Copy className="mr-1 h-3 w-3" />
                     )}
-                    {copied ? "Copied" : "Copy"}
+                    {copied ? (language === "fr" ? "Copié" : "Copied") : (language === "fr" ? "Copier" : "Copy")}
                   </Button>
                 </div>
               </div>
@@ -152,7 +175,7 @@ export function IdentityGenerator() {
                   {/* Name */}
                   <div>
                     <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      Full Name
+                      {t.fullName}
                     </p>
                     <p className="text-xl font-bold text-foreground">{identity.name}</p>
                   </div>
@@ -160,7 +183,7 @@ export function IdentityGenerator() {
                   {/* Era */}
                   <div>
                     <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      Suggested Era
+                      {t.suggestedEra}
                     </p>
                     <p className="text-xl font-bold gradient-text">{identity.era}</p>
                   </div>
@@ -170,7 +193,7 @@ export function IdentityGenerator() {
                     <MapPin className="mt-1 h-4 w-4 text-primary" />
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Place of Origin
+                        {t.placeOfOrigin}
                       </p>
                       <p className="text-foreground">{identity.origin}</p>
                     </div>
@@ -181,7 +204,7 @@ export function IdentityGenerator() {
                     <Briefcase className="mt-1 h-4 w-4 text-accent" />
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Cover Occupation
+                        {t.coverOccupation}
                       </p>
                       <p className="text-foreground">{identity.occupation}</p>
                     </div>
@@ -191,7 +214,7 @@ export function IdentityGenerator() {
                 {/* Warning */}
                 <div className="mt-6 rounded border border-yellow-500/30 bg-yellow-500/10 px-4 py-3">
                   <p className="font-mono text-xs text-yellow-400">
-                    NOTICE: This identity is valid for single-era travel only. Memorize all details before temporal displacement.
+                    {t.identityNotice}
                   </p>
                 </div>
               </CardContent>

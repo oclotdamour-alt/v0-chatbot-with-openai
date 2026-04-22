@@ -169,3 +169,76 @@ html {
     linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
+
+/* Holographic effects */
+@keyframes holographic-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.holographic {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.2) 0%, 
+    rgba(10, 10, 12, 0.95) 25%, 
+    rgba(212, 169, 68, 0.2) 50%,
+    rgba(10, 10, 12, 0.95) 75%,
+    rgba(59, 130, 246, 0.2) 100%
+  );
+  background-size: 200% 200%;
+  animation: holographic-shift 4s ease-in-out infinite;
+}
+
+/* Holographic glow */
+.holographic-glow {
+  box-shadow: 
+    0 0 20px rgba(59, 130, 246, 0.3),
+    0 0 40px rgba(212, 169, 68, 0.1),
+    inset 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+/* Scanline overlay for holographic effect */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(59, 130, 246, 0.03) 2px,
+    rgba(59, 130, 246, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* French Modern Luxury mixed with Quantum Tech */
+.luxury-border {
+  border: 1px solid;
+  border-image: linear-gradient(135deg, rgba(212, 169, 68, 0.5), rgba(59, 130, 246, 0.5)) 1;
+}
+
+/* Vortex loading animation */
+@keyframes vortex-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.vortex-loader {
+  animation: vortex-spin 1.5s linear infinite;
+}
+
+@keyframes vortex-pulse {
+  0%, 100% { 
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.vortex-pulse {
+  animation: vortex-pulse 2s ease-in-out infinite;
+}

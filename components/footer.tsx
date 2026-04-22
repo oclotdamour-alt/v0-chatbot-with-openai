@@ -1,29 +1,32 @@
 "use client"
 
 import { Zap } from "lucide-react"
-
-const footerLinks = {
-  destinations: [
-    { name: "Paris 1889", href: "#" },
-    { name: "Cretaceous Era", href: "#" },
-    { name: "Florence 1504", href: "#" },
-    { name: "All Destinations", href: "#destinations" },
-  ],
-  company: [
-    { name: "About Us", href: "#agency" },
-    { name: "Safety Protocols", href: "#" },
-    { name: "Careers", href: "#" },
-    { name: "Press", href: "#" },
-  ],
-  legal: [
-    { name: "Temporal Liability Waiver", href: "#" },
-    { name: "Paradox Prevention Policy", href: "#" },
-    { name: "Privacy in Time", href: "#" },
-    { name: "Terms of Travel", href: "#" },
-  ],
-}
+import { useLanguage } from "@/lib/language-context"
 
 export function Footer() {
+  const { t } = useLanguage()
+
+  const footerLinks = {
+    destinations: [
+      { name: t.paris1889, href: "#" },
+      { name: t.cretaceous, href: "#" },
+      { name: t.florence1504, href: "#" },
+      { name: t.allDestinations, href: "#destinations" },
+    ],
+    company: [
+      { name: t.aboutUs, href: "#agency" },
+      { name: t.safetyProtocols, href: "#" },
+      { name: t.careers, href: "#" },
+      { name: t.press, href: "#" },
+    ],
+    legal: [
+      { name: t.temporalLiabilityWaiver, href: "#" },
+      { name: t.paradoxPreventionPolicy, href: "#" },
+      { name: t.privacyInTime, href: "#" },
+      { name: t.termsOfTravel, href: "#" },
+    ],
+  }
+
   return (
     <footer id="booking" className="relative border-t border-white/10 bg-background">
       <div className="mx-auto max-w-7xl px-4 py-16">
@@ -43,21 +46,21 @@ export function Footer() {
               </span>
             </a>
             <p className="mb-6 text-sm text-muted-foreground text-pretty">
-              The past is no longer a destination, it&apos;s your next journey.
+              {t.heroSubtitle}
             </p>
             <div className="flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1.5 self-start w-fit">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              <span className="font-mono text-xs text-green-400">All Systems Operational</span>
+              <span className="font-mono text-xs text-green-400">{t.allSystemsOperational}</span>
             </div>
           </div>
 
           {/* Destinations */}
           <div>
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-              Destinations
+              {t.destinations}
             </h3>
             <ul className="space-y-3">
               {footerLinks.destinations.map((link) => (
@@ -76,7 +79,7 @@ export function Footer() {
           {/* Company */}
           <div>
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-              Company
+              {t.agency}
             </h3>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
@@ -115,10 +118,10 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">
           <p className="font-mono text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} TimeTravel Agency. All temporal rights reserved.
+            &copy; {new Date().getFullYear()} {t.copyright}
           </p>
           <p className="font-mono text-xs text-muted-foreground">
-            Timeline Integrity Certified | Paradox Prevention Compliant
+            {t.certifications}
           </p>
         </div>
       </div>

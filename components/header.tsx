@@ -2,18 +2,21 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Zap } from "lucide-react"
+import { Menu, X, Zap, Globe } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-
-const navLinks = [
-  { name: "Destinations", href: "#destinations" },
-  { name: "Agency", href: "#agency" },
-  { name: "Booking", href: "#booking" },
-]
+import { useLanguage } from "@/lib/language-context"
+import { BookingModule } from "@/components/booking-module"
 
 export function Header() {
+  const { language, setLanguage, t } = useLanguage()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const navLinks = [
+    { name: t.destinations, href: "#destinations" },
+    { name: t.agency, href: "#agency" },
+    { name: t.booking, href: "#booking" },
+  ]
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +26,10 @@ export function Header() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  const toggleLanguage = () => {
+    setLanguage(language === "fr" ? "en" : "fr")
+  }
 
   return (
     <header
@@ -60,35 +67,53 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Status Indicator & CTA */}
-        <div className="hidden items-center gap-4 md:flex">
+        {/* Right Side Controls */}
+        <div className="hidden items-center gap-3 md:flex">
+          {/* Language Toggle */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-2 rounded-full border border-white/10 bg-background/20 px-3 py-1.5 font-mono text-xs text-muted-foreground backdrop-blur-sm transition-all hover:border-primary/50 hover:text-foreground"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span className="font-semibold">{language.toUpperCase()}</span>
+          </button>
+
+          {/* Status Indicator */}
           <div className="flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1.5">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
             </span>
-            <span className="font-mono text-xs text-green-400">System Status: Online</span>
+            <span className="font-mono text-xs text-green-400">{t.systemStatus}</span>
           </div>
-          <Button
-            size="sm"
-            className="bg-primary/90 font-mono text-sm text-primary-foreground hover:bg-primary"
-          >
-            Book Now
-          </Button>
+
+          {/* Book Now Button */}
+          <BookingModule />
         </div>
 
         {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="text-foreground md:hidden"
-          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {isMobileMenuOpen ? (
-            <X className="h-6 w-6" />
-          ) : (
-            <Menu className="h-6 w-6" />
-          )}
-        </button>
+        <div className="flex items-center gap-3 md:hidden">
+          {/* Mobile Language Toggle */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-background/20 px-2.5 py-1.5 font-mono text-xs text-muted-foreground backdrop-blur-sm"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span className="font-semibold">{language.toUpperCase()}</span>
+          </button>
+
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="text-foreground"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          >
+            {isMobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -108,7 +133,7 @@ export function Header() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                 </span>
-                <span className="font-mono text-xs text-green-400">System Status: Online</span>
+                <span className="font-mono text-xs text-green-400">{t.systemStatus}</span>
               </div>
               
               {navLinks.map((link) => (
@@ -121,9 +146,9 @@ export function Header() {
                   {link.name}
                 </a>
               ))}
-              <Button className="mt-4 bg-primary font-mono text-primary-foreground hover:bg-primary/90">
-                Book Now
-              </Button>
+              <div className="mt-4">
+                <BookingModule />
+              </div>
             </nav>
           </motion.div>
         )}

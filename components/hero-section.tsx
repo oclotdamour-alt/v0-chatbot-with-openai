@@ -3,8 +3,11 @@
 import { Button } from "@/components/ui/button"
 import { ChevronDown, Sparkles } from "lucide-react"
 import { motion } from "framer-motion"
+import { useLanguage } from "@/lib/language-context"
 
 export function HeroSection() {
+  const { t } = useLanguage()
+
   return (
     <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
       {/* Grid Pattern Overlay */}
@@ -22,7 +25,7 @@ export function HeroSection() {
           <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-sm">
             <Sparkles className="h-4 w-4 text-accent" />
             <span className="font-mono text-xs tracking-wider text-muted-foreground">
-              TEMPORAL DISPLACEMENT TECHNOLOGY
+              {t.tagline}
             </span>
           </div>
         </motion.div>
@@ -34,7 +37,7 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mb-6 text-5xl font-bold tracking-tight md:text-7xl lg:text-8xl"
         >
-          <span className="gradient-text text-balance">TimeTravel Agency</span>
+          <span className="gradient-text text-balance">{t.heroTitle}</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -44,7 +47,7 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-10 max-w-2xl text-lg text-muted-foreground md:text-xl text-pretty"
         >
-          The past is no longer a destination, it&apos;s your next journey.
+          {t.heroSubtitle}
         </motion.p>
 
         {/* CTA Button with Pulse Effect */}
@@ -59,7 +62,7 @@ export function HeroSection() {
           >
             <span className="relative z-10 flex items-center gap-2">
               <Sparkles className="h-5 w-5" />
-              Initialize Sequence
+              {t.initializeSequence}
             </span>
           </Button>
         </motion.div>
@@ -73,17 +76,17 @@ export function HeroSection() {
         >
           <div>
             <p className="font-mono text-3xl font-bold text-foreground md:text-4xl">50+</p>
-            <p className="mt-1 text-sm text-muted-foreground">Temporal Eras</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t.temporalEras}</p>
           </div>
           <div className="h-12 w-px bg-border" />
           <div>
             <p className="font-mono text-3xl font-bold text-foreground md:text-4xl">99.9%</p>
-            <p className="mt-1 text-sm text-muted-foreground">Paradox Safety</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t.paradoxSafety}</p>
           </div>
           <div className="h-12 w-px bg-border hidden md:block" />
           <div className="hidden md:block">
             <p className="font-mono text-3xl font-bold text-foreground md:text-4xl">24/7</p>
-            <p className="mt-1 text-sm text-muted-foreground">Timeline Support</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t.timelineSupport}</p>
           </div>
         </motion.div>
 
