@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Geist, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const inter = Inter({ 
+const geist = Geist({ 
   subsets: ["latin"],
-  variable: '--font-inter',
+  variable: '--font-geist-sans',
 })
 
-const playfair = Playfair_Display({ 
+const jetbrainsMono = JetBrains_Mono({ 
   subsets: ["latin"],
-  variable: '--font-playfair',
+  variable: '--font-jetbrains',
 })
 
 export const metadata: Metadata = {
-  title: 'Chronos Luxe | Luxury Time Travel Experiences',
-  description: 'Experience the most exclusive time travel journeys to history\'s most magnificent eras. Bespoke adventures curated for the discerning traveler.',
+  title: 'TimeTravel Agency | Your Gateway to the Past',
+  description: 'The past is no longer a destination, it\'s your next journey. Experience history\'s most magnificent eras with our neo-futuristic temporal technology.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} bg-background`}>
+    <html lang="en" className={`${geist.variable} ${jetbrainsMono.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
