@@ -1,6 +1,5 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import { ChevronDown, Sparkles } from "lucide-react"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/language-context"
@@ -49,23 +48,6 @@ export function HeroSection() {
         >
           {t.heroSubtitle}
         </motion.p>
-
-        {/* CTA Button with Pulse Effect */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <Button
-            size="lg"
-            className="pulse-glow relative bg-gradient-to-r from-primary to-primary/80 px-10 py-6 font-mono text-lg text-primary-foreground transition-all duration-300 hover:scale-105"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              <Sparkles className="h-5 w-5" />
-              {t.initializeSequence}
-            </span>
-          </Button>
-        </motion.div>
 
         {/* Stats Row */}
         <motion.div

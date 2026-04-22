@@ -46,7 +46,7 @@ export function ChatbotWidget() {
     scrollToBottom()
   }, [messages])
 
-  const handleSendMessage = (content: string) => {
+  const handleSendMessage = async (content: string) => {
     if (!content.trim()) return
 
     const userMessage: Message = {
@@ -60,36 +60,41 @@ export function ChatbotWidget() {
     setInputValue("")
     setIsTyping(true)
 
-    setTimeout(() => {
-      const botResponses: Record<string, Record<string, string>> = {
-        fr: {
-          "Parlez-moi de Paris 1889":
-            "ACCÈS BASE DE DONNÉES TEMPORELLE... Paris 1889 est l'une de nos destinations les plus sûres. Vous assisterez à l'Exposition Universelle et au dévoilement de la Tour Eiffel. Faible risque d'anachronisme. Recommandé pour les premiers voyageurs.",
-          "Le voyage est-il sûr ?":
-            "ANALYSE DES PROTOCOLES DE SÉCURITÉ... Notre technologie de déplacement temporel maintient un taux de prévention des paradoxes de 99,9%. Tous les voyageurs sont équipés de balises de rappel d'urgence et sont surveillés par notre Département d'Intégrité Temporelle.",
-          "Et les dinosaures ?":
-            "AVERTISSEMENT : DESTINATION À HAUT RISQUE. L'Ère Crétacé est classée comme aventure extrême. Des protocoles d'observation stricte s'appliquent. Vous resterez dans une bulle temporelle en permanence. Souhaitez-vous procéder à la réservation ?",
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-        en: {
-          "Tell me about Paris 1889":
-            "ACCESSING TEMPORAL DATABASE... Paris 1889 is one of our safest destinations. You'll witness the World's Fair and the grand unveiling of the Eiffel Tower. Low anachronism risk. Recommended for first-time travelers.",
-          "Is time travel safe?":
-            "ANALYZING SAFETY PROTOCOLS... Our temporal displacement technology maintains a 99.9% paradox prevention rate. All travelers are equipped with emergency recall beacons and are monitored by our Timeline Integrity Department.",
-          "What about dinosaurs?":
-            "WARNING: HIGH RISK DESTINATION. The Cretaceous Era is classified as an extreme adventure. Strict observation-only protocols apply. You will remain within a temporal bubble at all times. Do you wish to proceed with booking?",
-        },
-      }
+        body: JSON.stringify({
+          message: content.trim(),
+          language,
+        }),
+      })
+
+      const data = await response.json()
 
       const botMessage: Message = {
         id: messages.length + 2,
         type: "bot",
-        content: botResponses[language][content] || t.processingQuery,
+        content: data.reply || t.processingQuery,
         timestamp: new Date(),
       }
 
       setMessages((prev) => [...prev, botMessage])
+    } catch (error) {
+      const errorMessage: Message = {
+        id: messages.length + 2,
+        type: "bot",
+        content: language === "fr" 
+          ? "ERREUR DE CONNEXION TEMPORELLE. Veuillez réessayer." 
+          : "TEMPORAL CONNECTION ERROR. Please try again.",
+        timestamp: new Date(),
+      }
+      setMessages((prev) => [...prev, errorMessage])
+    } finally {
       setIsTyping(false)
-    }, 1500)
+    }
   }
 
   const handleSubmit = (e: React.FormEvent) => {
